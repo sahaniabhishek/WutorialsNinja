@@ -9,13 +9,14 @@ import java.util.Properties;
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -36,18 +37,19 @@ public class BaseClass {
 		logger=LogManager.getLogger(this.getClass());
 		
 		//remote
-		if(p.getProperty("execution_env").equalsIgnoreCase("remote")){
+		if(p.getProperty("execution_env").equalsIgnoreCase("remote"))
+		{
 			
-			ChromeOptions options = new ChromeOptions();
+			DesiredCapabilities capabilities = new DesiredCapabilities();
 			
 			//os
 			if(os.equalsIgnoreCase("windows"))
 			{
-				options.setPlatformName("Windows 11");
+				capabilities.setPlatform(Platform.WIN11);
 				
 			}
 			else if(os.equalsIgnoreCase("mac")) {
-				options.setPlatformName("macOS");
+				capabilities.setPlatform(Platform.MAC);
 			}
 			else {
 				System.out.println("No matching OS");
@@ -62,11 +64,11 @@ public class BaseClass {
 			default:System.out.println("No Matching Browser");
 			}
 			
-			driver=new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"),capabilities);
+			driver=new RemoteWebDriver(new URL(p.getProperty("gridURL")), capabilities);;
 
 		}
 		
-		//local
+		//Local Execution
 		if(p.getProperty("execution_env").equalsIgnoreCase("local"))
 		{
 			switch(br.toLowerCase()) 

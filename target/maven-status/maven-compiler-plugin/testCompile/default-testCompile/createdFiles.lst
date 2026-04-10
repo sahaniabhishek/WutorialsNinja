@@ -1,0 +1,6 @@
+pageObjects\MyAccount.class
+pageObjects\RegisterAccount.class
+pageObjects\LoginAccount.class
+pageObjects\BasePage.class
+testCases\TC001_LoginTest.class
+testBase\BaseClass.class

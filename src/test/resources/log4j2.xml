@@ -28,7 +28,7 @@
 </Appenders>
 
    <Loggers>
-     <Root level="info">
+     <Root level="warn">
        <AppenderRef ref="File"/>
        <!--<AppenderRef ref="Console"/>-->
      </Root>

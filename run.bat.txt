@@ -1,2 +1,3 @@
 cd C:\Workspaces\15-sep-2025\WutorialsNinja
 mvn test
+
